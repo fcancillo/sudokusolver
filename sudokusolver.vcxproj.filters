@@ -19,4 +19,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="docs\readme.md" />
+    <None Include="docs\manpage.docx" />
+    <None Include="docs\manpage.pdf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="docs\manpage.txt" />
+  </ItemGroup>
 </Project>

@@ -1,0 +1,81 @@
+NAME
+	sudokusolver - solves the provided Sudoku puzzle printing solutions
+
+SYNOPSIS
+	sudokusolver [OPTION] ...
+
+DESCRIPTION
+	This CLI application solves the provided Sudoku puzzle using a heuristic method, and prints solutions found.
+	User can specify the maximum number of solutions to find, if they exist. The default value is one.
+	In verbose mode, it can display, step by step, the cell options it tries until a solution is found.
+	The algorithm is recursive, and the need for memory increases with the number of possible solutions, which depends
+	on the number of empty cells in the initial seed. Note that being recursive processing, data are stored in the program
+	memory stack, which increase with each recursive call. Therefore, depending on the available memory and the number of 
+	empty cells, if memory exhausted, the program could generate an exception and abort its execution.
+
+      Options are:
+      - h
+      	print help
+      - v
+	be verbose showing intermediate data. Default is not verbose, printing only solutions.
+      - s number
+      	number of solutions to find. Default is 1.
+      
+	The input shall provide data with the initial seed for the nine cells in each row of the nine sudoku rows.
+	This initial data for each cell shall be a digit, with the initial number for the cell, or a _ (underscore) or * (asterisk)
+	when it is empty.
+	Any other character is ignored.
+      
+EXAMPLES
+
+	An input example of initial seed in readable format, typically placed in a text file (like sdk.txt) to be redirected
+	to the standard input is the following:
+
+      	5 3 _ | _ 7 _ | _ _ _
+      	6 _ _ | 1 9 5 | _ _ _
+      	_ 9 8 | _ _ _ | _ 6 _
+      	---------------------
+      	8 _ _ | _ 6 _ | _ _ 3
+      	_ _ _ | 8 _ 3 | _ _ 1
+      	7 _ _ | _ 2 _ | _ _ 6
+      	---------------------
+      	_ 6 _ | _ _ _ | 2 8 _
+      	_ _ _ | 4 1 9 | _ _ 5
+      	_ _ _ | _ 8 _ | _ 7 9
+      
+      sudokusolover <sdk.txt >sdksol.txt
+      will generate the following content for sdksol.txt:
+
+      Solutions to find: 10
+      Sudoku to solve:
+      ----------------------
+      |5 3   |  7   |      |
+      |6     |1 9 5 |      |
+      |  9 8 |      |  6   |
+      ----------------------
+      |8     |  6   |    3 |
+      |4     |8   3 |    1 |
+      |7     |  2   |    6 |
+      ----------------------
+      |  6   |      |2 8   |
+      |      |4 1 9 |    5 |
+      |      |  8   |  7 9 |
+      ----------------------
+      Solution 1 (10):
+      ----------------------
+      |5 3 4 |6 7 8 |9 1 2 |
+      |6 7 2 |1 9 5 |3 4 8 |
+      |1 9 8 |3 4 2 |5 6 7 |
+      ----------------------
+      |8 5 9 |7 6 1 |4 2 3 |
+      |4 2 6 |8 5 3 |7 9 1 |
+      |7 1 3 |9 2 4 |8 5 6 |
+      ----------------------
+      |9 6 1 |5 3 7 |2 8 4 |
+      |2 8 7 |4 1 9 |6 3 5 |
+      |3 4 5 |2 8 6 |1 7 9 |
+      ----------------------
+      The CPU execution lasted 0 clock ticks, or 0.000000 sec.
+      
+AUTHOR
+	Written by Francisco Cancillo

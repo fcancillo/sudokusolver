@@ -131,6 +131,14 @@
       <CompileAs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">CompileAsC</CompileAs>
     </ClCompile>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="docs\manpage.docx" />
+    <None Include="docs\manpage.pdf" />
+    <None Include="docs\readme.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="docs\manpage.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
